@@ -1,0 +1,84 @@
+{
+  "schema_version": 8,
+  "dataset": "blog_authorship_corpus",
+  "seed": 20261031,
+  "text_filters": {
+    "min_words": 20,
+    "max_words": 1000,
+    "min_alpha_fraction": 0.6,
+    "within_author_duplicates": "keep_first_chronological",
+    "cross_author_duplicate_groups": "quarantine_all_copies",
+    "cross_author_token_sequence_duplicates": "quarantine_all_copies",
+    "confirmed_near_duplicate_post_ids": [
+      "1401178:00020",
+      "1306985:00100",
+      "1570719:00033",
+      "1624111:00058",
+      "1674780:00001",
+      "1967651:00044",
+      "1999563:00626",
+      "2094523:00326",
+      "3057300:00014",
+      "3304415:00036",
+      "3372051:00004",
+      "3403444:00828",
+      "3403638:00004",
+      "3474777:00048",
+      "3462829:00000",
+      "3474777:00089",
+      "3540194:00021",
+      "3692727:00004",
+      "3630293:00076",
+      "3748921:00024",
+      "3504166:00002",
+      "3892602:00005",
+      "3984559:00007",
+      "4242079:00124",
+      "1791808:00099",
+      "1795821:00027",
+      "2845838:00044",
+      "3497848:00005",
+      "477017:00046",
+      "665284:00006",
+      "746460:00166",
+      "764243:00149",
+      "955372:01596",
+      "2652964:00347"
+    ],
+    "language_filter": {
+      "detector": "lingua-language-detector==2.2.0",
+      "accuracy_mode": "full",
+      "minimum_chunk_words": 25,
+      "maximum_chunks": 5,
+      "workers": 4,
+      "candidate_languages": [
+        "ENGLISH", "SPANISH", "FRENCH", "GERMAN", "PORTUGUESE", "ITALIAN",
+        "DUTCH", "RUSSIAN", "CHINESE", "JAPANESE", "KOREAN", "ARABIC",
+        "HINDI", "INDONESIAN", "TAGALOG", "POLISH", "TURKISH", "SWEDISH"
+      ],
+      "minimum_confidence": 0.65,
+      "minimum_margin": 0.15,
+      "maximum_non_english_fraction": 0.2
+    },
+    "quotation_filter": {
+      "unit": "non_whitespace_characters",
+      "maximum_quoted_fraction": 0.5
+    },
+    "drop_whitespace_only": true
+  },
+  "author_filters": {
+    "min_eligible_documents": 10
+  },
+  "author_split": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1,
+    "stratify_by": ["age_band", "gender"],
+    "group_key": "author_id"
+  },
+  "episode_policy": {
+    "support_k": [1, 3, 5],
+    "support_query_disjoint": true,
+    "chronological_when_dates_parse": true
+  }
+}

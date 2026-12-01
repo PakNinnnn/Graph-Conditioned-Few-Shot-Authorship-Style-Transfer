@@ -1,0 +1,25 @@
+{
+  "track_b": {
+    "source_authors": 15,
+    "target_authors": 15,
+    "texts_per_author": 16,
+    "reference_posts": 5,
+    "k_values": [
+      1,
+      3,
+      5
+    ],
+    "seed": 20261104
+  },
+  "track_a": {
+    "styll_dir": "data/raw/styll",
+    "shards": [
+      "random",
+      "single",
+      "diverse"
+    ],
+    "reference_count": null
+  },
+  "rerank_candidates": 5,
+  "bootstrap_samples": 2000
+}
